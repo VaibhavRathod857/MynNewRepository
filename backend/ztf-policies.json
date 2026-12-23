@@ -1,0 +1,77 @@
+{
+  "policies": [
+    {
+      "id": "hostel-student-room-read",
+      "name": "Students and wardens can view room inventory",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "rooms",
+      "actions": ["list", "read", "available"],
+      "conditions": { "roles": ["student", "warden"] }
+    },
+    {
+      "id": "hostel-warden-room-management",
+      "name": "Only wardens can create and delete rooms",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "rooms",
+      "actions": ["create", "delete", "stats"],
+      "conditions": { "roles": ["warden"] }
+    },
+    {
+      "id": "hostel-warden-student-directory",
+      "name": "Only wardens can view the student directory",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "students",
+      "actions": ["list"],
+      "conditions": { "roles": ["warden"] }
+    },
+    {
+      "id": "hostel-student-booking",
+      "name": "Students can book an available room",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "allocations",
+      "actions": ["book"],
+      "conditions": { "roles": ["student"] }
+    },
+    {
+      "id": "hostel-student-own-allocation",
+      "name": "Students can read only their own allocation",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "allocations",
+      "actions": ["read-own"],
+      "conditions": { "roles": ["student"], "ownerOnly": true }
+    },
+    {
+      "id": "hostel-warden-allocation-management",
+      "name": "Wardens can inspect allocations and room residents",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "allocations",
+      "actions": ["list", "read-room"],
+      "conditions": { "roles": ["warden"] }
+    },
+    {
+      "id": "hostel-warden-sensitive-cancellation",
+      "name": "Warden allocation cancellation requires step-up authentication",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "allocations",
+      "actions": ["cancel"],
+      "requireStepUp": true,
+      "conditions": { "roles": ["warden"] }
+    },
+    {
+      "id": "hostel-user-profile",
+      "name": "Authenticated hostel users can view their own profile",
+      "enabled": true,
+      "effect": "ALLOW",
+      "resource": "identity",
+      "actions": ["read"],
+      "conditions": { "roles": ["student", "warden"] }
+    }
+  ]
+}
